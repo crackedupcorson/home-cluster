@@ -1,7 +1,7 @@
 apiVersion: metallb.io/v1beta1
 kind: IPAddressPool
 metadata:
-  name: pool
+  name: garmin-scraper
   namespace: metallb-system
 spec:
   addresses:
@@ -14,7 +14,16 @@ metadata:
   namespace: metallb-system
 spec:
   addresses:
-  - 192.168.0.56-192.168.0.76
+  - 192.168.0.56-192.168.0.66
+---
+apiVersion: metallb.io/v1beta1
+kind: IPAddressPool
+metadata:
+  name: mqqt-server
+  namespace: metallb-system
+spec:
+  addresses:
+  - 192.168.0.67-192.168.0.76
 ---
 apiVersion: metallb.io/v1beta1
 kind: L2Advertisement
@@ -23,5 +32,6 @@ metadata:
   namespace: metallb-system
 spec:
   ipAddressPools:
-  - pool
+  - garmin-scraper
   - kube-prom-stack
+  - mqqt-server
