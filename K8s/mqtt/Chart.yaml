@@ -1,0 +1,8 @@
+apiVersion: v2
+description: Helm chart for mqqt server on Raspberry Pi
+name: mqtt-server
+version: 0.1.0
+dependencies:
+  - name: mosquitto
+    version: "2.4.1"
+    repository: https://storage.googleapis.com/t3n-helm-charts

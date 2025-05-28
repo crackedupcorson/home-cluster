@@ -2,6 +2,9 @@ kube-prometheus-stack:
   namespaceOverride: monitoring
   prometheus:
     prometheusSpec:
+      podMonitorSelector:
+        matchLabels:
+          release: kube-prom-stack
       storageSpec:
         volumeClaimTemplate:
           spec: 
@@ -13,6 +16,9 @@ kube-prometheus-stack:
       retention: 120d
       retentionSize: 10GB
       additionalScrapeConfigs:
+        - job_name: mqtt-exporter
+          static_configs:
+          - targets: ["192.168.0.62:9000"]
         - job_name: "pod-scraper"
           kubernetes_sd_configs:
           - role: pod
