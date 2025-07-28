@@ -1,0 +1,52 @@
+mosquitto:
+  labels:
+    name: mqtt-server
+  fullnameOverride: mqtt-server
+  service:
+    type: LoadBalancer
+    loadBalancerIP: 192.168.0.62
+  persistence:
+    storageClass: local-path
+    mountPath: /opt/mqtt
+    size: 500Mi
+  nodeSelector:
+    name: pi2
+  monitoring:
+    sidecar:
+      enabled: true
+      image:
+        repository: kpetrem/mqtt-exporter
+        tag: 1.4.7
+      envs:
+      - name: MQTT_TOPIC
+        value: home/brewing/hydrom/#
+      - name: MQTT_CLIENT_ID
+        value: mqtt-exporter
+      - name: MQTT_USERNAME
+        value: brewer
+      - name: MQTT_PASSWORD
+        value: lemon
+      - name: LOG_LEVEL
+        value: DEBUG
+      port: 9000
+  authentication:
+    passwordFilePath: /opt/mqtt/passwordfile
+  resources:
+    limits:
+      cpu: 400m
+      memory: 256Mi
+    requests:
+      cpu: 200m 
+      memory: 256Mi
+  authorization:
+    acls: |
+      user brewer
+      topic readwrite home/brewing/hydrom/#
+  config: |
+    persistence true
+    persistence_location /mosquitto/data/
+    log_dest stdout
+    log_timestamp_format %Y-%m-%dT%H:%M:%S
+    listener 1883
+    listener 9090
+    protocol websockets
