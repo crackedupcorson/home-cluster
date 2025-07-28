@@ -16,20 +16,6 @@ kube-prometheus-stack:
       retention: 120d
       retentionSize: 10GB
       additionalScrapeConfigs:
-<<<<<<< HEAD:home-cluster/K8s/Prometheus/values.yaml
-<<<<<<< Updated upstream:home-cluster/K8s/Prometheus/values.yaml
-=======
-        - job_name: mqtt-exporter
-          static_configs:
-          - targets: ["192.168.0.62:9000"]
->>>>>>> 461a67f3836d6a8bfbc06a78c5377862d72e48b4:K8s/Prometheus/values.yaml
-        - job_name: "pod-scraper"
-=======
-        - job_name: mqtt-exporter
-          static_configs:
-          - targets: ["192.168.0.62:9000"]
-        - job_name: "service-scraper"
->>>>>>> Stashed changes:K8s/Prometheus/values.yaml
           kubernetes_sd_configs:
           - role: service
             namespaces:
