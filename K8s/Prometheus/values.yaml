@@ -16,6 +16,7 @@ kube-prometheus-stack:
       retention: 120d
       retentionSize: 10GB
       additionalScrapeConfigs:
+        - job_name: "service_scraper"
           kubernetes_sd_configs:
           - role: service
             namespaces:
