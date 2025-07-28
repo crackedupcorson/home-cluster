@@ -1,3 +1,4 @@
+
 apiVersion: metallb.io/v1beta1
 kind: IPAddressPool
 metadata:
@@ -5,7 +6,7 @@ metadata:
   namespace: metallb-system
 spec:
   addresses:
-  - 192.168.0.50-192.168.0.55
+  - 192.168.0.50-192.168.0.53
 ---
 apiVersion: metallb.io/v1beta1
 kind: IPAddressPool
@@ -14,7 +15,29 @@ metadata:
   namespace: metallb-system
 spec:
   addresses:
+<<<<<<< Updated upstream:home-cluster/K8s/LoadBalancer/metallb-config.yaml
   - 192.168.0.56-192.168.0.76
+=======
+  - 192.168.0.56-192.168.0.60
+---
+apiVersion: metallb.io/v1beta1
+kind: IPAddressPool
+metadata:
+  name: mqqt-server
+  namespace: metallb-system
+spec:
+  addresses:
+  - 192.168.0.61-192.168.0.64
+---
+apiVersion: metallb.io/v1beta1
+kind: IPAddressPool
+metadata:
+  name: trader
+  namespace: metallb-system
+spec:
+  addresses:
+  - 192.168.0.65-192.168.0.68
+>>>>>>> Stashed changes:K8s/LoadBalancer/metallb-config.yaml
 ---
 apiVersion: metallb.io/v1beta1
 kind: L2Advertisement
@@ -25,3 +48,8 @@ spec:
   ipAddressPools:
   - pool
   - kube-prom-stack
+<<<<<<< Updated upstream:home-cluster/K8s/LoadBalancer/metallb-config.yaml
+=======
+  - mqqt-server
+  - trader
+>>>>>>> Stashed changes:K8s/LoadBalancer/metallb-config.yaml
