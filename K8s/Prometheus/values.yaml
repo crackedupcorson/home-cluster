@@ -25,6 +25,17 @@ kube-prometheus-stack:
           relabel_configs:
           - source_labels: [__meta_kubernetes_service_name]
             target_label: service
+        - job_name: "pod_scraper"
+          kubernetes_sd_configs:
+          - role: pod
+            namespaces:
+              names:
+                - pihole
+            relabel_configs:
+            # Keep only the port named "http"
+            - source_labels: [__meta_kubernetes_pod_container_port_name]
+              regex: 9617
+              action: keep
     nodeSelector:
       name: pi2
     service:
